@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Birthday Surprise 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:0;font-family:'Roboto',sans-serif;background:black;overflow:hidden;color:white;position:relative;}
+
+/* Star layers for parallax */
+#stars,#stars2,#stars3{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;background-repeat:repeat;}
+#stars{background:url('https://www.transparenttextures.com/patterns/stardust.png') repeat;animation:moveStars 150s linear infinite;}
+#stars2{background:url('https://www.transparenttextures.com/patterns/stardust.png') repeat;opacity:0.5;animation:moveStars 300s linear infinite;}
+#stars3{background:url('https://www.transparenttextures.com/patterns/stardust.png') repeat;opacity:0.2;animation:moveStars 600s linear infinite;}
+@keyframes moveStars{0%{background-position:0 0;}100%{background-position:-10000px 10000px;}}
+
+/* Birthday Wish */
+.wish-container{position:fixed;top:20px;left:20px;max-width:40%;text-align:left;z-index:2;}
+.wish-container h1{font-family:'Pacifico',cursive;font-size:3rem;color:#ffccff;text-shadow:0 0 15px #ff66cc,0 0 30px #ff99ff;animation:twinkleText 2s infinite alternate;}
+.wish-container h2{font-family:'Roboto',sans-serif;font-size:1.2rem;line-height:1.5;color:#ffe6f2;margin-top:10px;text-shadow:0 0 8px rgba(255,255,255,0.3);}
+@keyframes twinkleText{0%{text-shadow:0 0 10px #ff66cc,0 0 20px #ff99ff;}50%{text-shadow:0 0 20px #ff99ff,0 0 40px #ffccff;}100%{text-shadow:0 0 10px #ff66cc,0 0 20px #ff99ff;}}
+
+/* Single Photo */
+.slideshow-container{position:fixed;top:20px;right:20px;width:300px;max-width:35%;border-radius:15px;overflow:hidden;z-index:2;}
+
+/* Animated rainbow border glow */
+@keyframes borderGlow {
+  0% { border-color: #ff66cc; box-shadow: 0 0 20px #ff66cc; }
+  50% { border-color: #66ccff; box-shadow: 0 0 25px #66ccff; }
+  100% { border-color: #cc66ff; box-shadow: 0 0 20px #cc66ff; }
+}
+.photo {
+  width:100%;
+  border:5px solid #ff66cc;
+  border-radius:15px;
+  display:block;
+  margin:auto;
+  animation: borderGlow 3s infinite alternate;
+}
+
+/* Calendar */
+.calendar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-collapse:collapse;width:300px;background:rgba(255,255,255,0.05);border-radius:10px;overflow:hidden;box-shadow:0 0 20px rgba(255,255,255,0.2);z-index:2;}
+.calendar th,.calendar td{padding:8px;border:1px solid rgba(255,255,255,0.2);text-align:center;color:white;}
+.calendar th{background: rgba(255,102,204,0.6);}
+.highlight{background:#ff66cc;color:white;font-weight:bold;border-radius:50%;box-shadow:0 0 10px #ff66cc;}
+
+/* Buttons */
+.btn{background:#ff66cc;color:white;padding:10px 20px;border:none;border-radius:25px;cursor:pointer;margin-top:10px;font-size:1rem;}
+.btn:hover{background:white;color:#ff66cc;}
+
+/* Particle and floating elements */
+.float{position:absolute;top:-50px;font-size:2rem;animation:fall linear infinite;z-index:1;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+.particle{position:absolute;pointer-events:none;z-index:4;font-size:20px;}
+.star3d{position:absolute;width:3px;height:3px;background:white;border-radius:50%;opacity:0.8;z-index:-2;}
+
+/* Responsive */
+@media(max-width:900px){.wish-container{max-width:90%;}.slideshow-container{max-width:50%;}.calendar{max-width:90vw;}}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="stars2"></div>
+<div id="stars3"></div>
+
+<div class="wish-container">
+<h1>🌸 Happy Birthday, Dear Engineer! 🌸</h1>
+<h2>
+On this special day, I just want to remind you how incredible you are—not only as a brilliant engineer but also as a wonderful friend.  
+May your life be filled with countless moments of joy, endless opportunities of success, and all the happiness your heart can hold.  
+You inspire everyone around you with your dedication, intelligence, and kindness.  
+Wishing you a year full of late-night laughter, bright mornings, big achievements, and memories that make you smile forever. 🎂🎁✨
+</h2>
+<button class="btn" onclick="playMusic()">▶ Play Birthday Song</button>
+</div>
+
+<div class="slideshow-container">
+  <img src="photo1.jpg" class="photo" alt="Birthday Photo">
+</div>
+
+<table class="calendar">
+<tr><th colspan="7">October 2025</th></tr>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+<tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="highlight">25</td></tr>
+<tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+</table>
+
+<audio id="birthdaySong" src="WhatsApp Audio 2025-10-05 at 11.04.47 PM.mp3" preload="auto" autoplay loop></audio>
+
+<script>
+// Floating hearts/flowers
+function createFloat(){const f=document.createElement('div'); f.classList.add('float'); const items=['🌸','❤️']; f.innerHTML=items[Math.floor(Math.random()*items.length)]; f.style.left=Math.random()*100+'vw'; f.style.fontSize=(25+Math.random()*30)+'px'; f.style.animationDuration=(3+Math.random()*3)+'s'; f.style.opacity=0.9; document.body.appendChild(f); setTimeout(()=>f.remove(),9000);}
+setInterval(createFloat,300);
+
+// Particle trail following mouse
+let lastMouse={x:window.innerWidth/2,y:window.innerHeight/2};
+document.addEventListener('mousemove', e=>{
+  for(let i=0;i<2;i++){
+    const p=document.createElement('div'); 
+    p.className='particle';
+    const items=['🌸','❤️']; 
+    const chosen = items[Math.floor(Math.random()*items.length)];
+    p.innerHTML = chosen;
+
+    if(chosen==='❤️') p.style.color = '#8B0000'; 
+    else p.style.color = '#FF69B4'; 
+
+    p.style.top=(lastMouse.y + (e.clientY-lastMouse.y)*Math.random())+'px';
+    p.style.left=(lastMouse.x + (e.clientX-lastMouse.x)*Math.random())+'px';
+    p.style.fontSize=(15+Math.random()*15)+'px';
+    document.body.appendChild(p);
+
+    let angle=Math.random()*2*Math.PI; 
+    let speed=2+Math.random()*2; 
+    let start=null;
+    function animate(time){
+      if(!start) start=time; 
+      let progress=(time-start)/500; 
+      if(progress>1) progress=1;
+      p.style.transform=`translate(${Math.cos(angle)*speed*progress*50}px,${Math.sin(angle)*speed*progress*50}px) scale(${1-progress})`;
+      p.style.opacity=1-progress;
+      if(progress<1) requestAnimationFrame(animate); 
+      else p.remove();
+    } 
+    requestAnimationFrame(animate);
+  }
+  lastMouse={x:e.clientX,y:e.clientY};
+});
+
+// Click burst
+document.addEventListener('click', e=>{
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div'); 
+    p.className='particle';
+    const items=['🌸','❤️']; 
+    const chosen = items[Math.floor(Math.random()*items.length)];
+    p.innerHTML = chosen;
+    if(chosen==='❤️') p.style.color = '#8B0000';
+    else p.style.color = '#FF69B4';
+    p.style.top=e.clientY+'px'; 
+    p.style.left=e.clientX+'px'; 
+    p.style.fontSize=(20+Math.random()*20)+'px';
+    document.body.appendChild(p);
+    let angle=Math.random()*2*Math.PI; 
+    let speed=3+Math.random()*4; 
+    let start=null;
+    function animate(time){
+      if(!start) start=time; 
+      let progress=(time-start)/800; 
+      if(progress>1) progress=1;
+      p.style.transform=`translate(${Math.cos(angle)*speed*progress*80}px,${Math.sin(angle)*speed*progress*80}px) scale(${1-progress})`;
+      p.style.opacity=1-progress;
+      if(progress<1) requestAnimationFrame(animate); 
+      else p.remove();
+    } 
+    requestAnimationFrame(animate);
+  }
+});
+
+// 3D floating stars
+let starsArray=[];
+for(let i=0;i<100;i++){
+  let s=document.createElement('div'); s.className='star3d';
+  s.style.top=Math.random()*window.innerHeight+'px';
+  s.style.left=Math.random()*window.innerWidth+'px';
+  s.dataset.depth=0.5+Math.random()*1.5;
+  document.body.appendChild(s);
+  starsArray.push(s);
+}
+document.addEventListener('mousemove', e=>{
+  starsArray.forEach(star=>{
+    let d=star.dataset.depth;
+    star.style.transform=`translate(${(e.clientX-window.innerWidth/2)*0.02*d}px,${(e.clientY-window.innerHeight/2)*0.02*d}px)`;
+  });
+});
+
+// Play music
+function playMusic(){const song=document.getElementById('birthdaySong'); song.play().catch(()=>{alert('Click again to allow music.');});}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loading and Error Handling</title>
+</head>
+<body>
+  <h2>User Data</h2>
+  <button onclick="fetchUser()">Load User</button>
+
+  <p id="loading"></p>
+  <p id="error" style="color:red;"></p>
+  <div id="data"></div>
+
+  <script>
+    function fetchUser() {
+      const loading = document.getElementById("loading");
+      const error = document.getElementById("error");
+      const data = document.getElementById("data");
+
+      loading.innerText = "Loading...";
+      error.innerText = "";
+      data.innerText = "";
+
+      fetch("https://jsonplaceholder.typicode.com/users/1")
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch data");
+          }
+          return response.json();
+        })
+        .then(user => {
+          data.innerText = `Name: ${user.name}, Email: ${user.email}`;
+        })
+        .catch(err => {
+          error.innerText = err.message;
+        })
+        .finally(() => {
+          loading.innerText = "";
+        });
+    }
+  </script>
+</body>
+</html>

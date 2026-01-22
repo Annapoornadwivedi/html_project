@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To Do List</title>
+  
+    <link rel="stylesheet" href="style16.css">
+
+</head>
+<body>
+
+  <h2>My To-Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <button id="addBtn">Add</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    document.getElementById("addBtn").addEventListener("click", function () {
+      let taskText = document.getElementById("taskInput").value;
+
+      if (taskText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.innerText = taskText;
+
+      let deleteBtn = document.createElement("button");
+      deleteBtn.innerText = "Delete";
+
+      deleteBtn.addEventListener("click", function () {
+        li.remove();
+      });
+
+      li.appendChild(deleteBtn);
+      document.getElementById("taskList").appendChild(li);
+
+      document.getElementById("taskInput").value = "";
+    });
+  </script>
+
+</body>
+</html>

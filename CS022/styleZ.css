@@ -1,0 +1,29 @@
+*{
+    margin: 0px;
+}
+.card{
+    position:inline-block;
+}
+.Box{
+    display: inline-block;
+}
+.img{
+    height: 300px;
+    width: auto;
+    border-radius: 20px;
+}
+.Resturant_name{
+    font-size:20;
+    font-weight: bold;
+
+}
+.Resturant_{
+    position: relative;
+
+}
+.rating{
+    background-color: cyan;
+    height: 20px;
+    padding: 5px;
+    display:inline-block ;
+    margin-left: 390px;

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Box Model</title>
+    <style>
+        .box {
+            width: 300px;
+            height: 150px;
+
+            margin: 20px;              /* space outside the box */
+            padding: 20px;             /* space inside the box */
+            border: 5px solid blue;    /* border around content */
+
+            box-sizing: border-box;    /* includes padding & border in width */
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        This box demonstrates margin, padding, border, and box-sizing.
+    </div>
+
+</body>
+</html>
